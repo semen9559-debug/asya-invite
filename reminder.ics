@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//asyadr.ru//Invite//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:asya-1-godik-reminder@asyadr.ru
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T070000Z
+DTEND:20261228T073000Z
+SUMMARY:Завтра у Аси День рождения
+DESCRIPTION:Асе исполняется 1 годик!\n29 декабря\, сбор гостей в 18:00\nПинни Вух\, Кожевенная ул.\, 18\nПриглашение: https://asyadr.ru
+LOCATION:Пинни Вух\, Кожевенная ул.\, 18
+URL:https://asyadr.ru
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра у Аси День рождения
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
