@@ -35,7 +35,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 /* ---------- ОБЛОЖКА ---------- */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:60px 16px 90px;overflow:hidden}
 .hero .inner{position:relative;z-index:2}
-.hero .pre{font-weight:800;font-size:clamp(16px,2.4vw,20px);letter-spacing:.02em;color:var(--berry);margin:0 0 6px}
+.hero .pre{font:700 clamp(30px,5.6vw,46px)/1.1 var(--f-hand);color:var(--berry);margin:0 auto 10px;max-width:16ch;text-wrap:balance}
 .hero h1{font-size:clamp(46px,10vw,110px);margin:0;color:var(--berry);text-shadow:0 4px 0 #fff,0 10px 24px rgba(224,54,122,.25)}
 .one{position:relative;display:inline-block;margin:clamp(30px,5vw,56px) auto 0}
 .one b{display:block;font:400 clamp(160px,32vw,280px)/1 var(--f-display);color:var(--pink);-webkit-text-stroke:6px #fff;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #f7a8c6)}
@@ -51,6 +51,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .balloon{animation:rise 7s ease-in-out infinite}
 .balloon:nth-child(2n){animation-duration:8.5s;animation-delay:-2s}
 .balloon:nth-child(3n){animation-duration:6.5s;animation-delay:-4s}
+
+/* ---------- ПОДСКАЗКА «ЛИСТАЙ» ---------- */
+#scrollcue{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:4px;cursor:pointer;color:var(--berry);font:800 14px/1 var(--f-body);transition:opacity .35s,transform .35s;-webkit-tap-highlight-color:transparent}
+#scrollcue .ball{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #f7a8c6,0 10px 24px rgba(224,54,122,.25);display:grid;place-items:center;animation:cue 1.6s ease-in-out infinite}
+#scrollcue .lbl{background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px;margin-top:6px}
+#scrollcue.hide{opacity:0;transform:translate(-50%,20px);pointer-events:none}
+#scrollcue:focus-visible .ball{outline:4px solid var(--sun);outline-offset:3px}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
 /* ---------- ВИДЕО ---------- */
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px);position:relative}
@@ -133,17 +141,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 
 /* ---------- ТОРТ ---------- */
 .cake{cursor:pointer;transition:transform .2s}
+.cake:focus{outline:none}.cake:focus-visible{outline:4px solid var(--sun);outline-offset:6px;border-radius:24px}
 .cake:hover{transform:scale(1.05) rotate(-2deg)}
-.cake.boom{animation:boom .35s forwards}
-.cake.back{animation:back .7s cubic-bezier(.2,1.6,.4,1)}
+.cake.cake-boom{animation:boom .35s forwards}
+.cake.cake-back{animation:back .7s cubic-bezier(.2,1.6,.4,1)}
 .tap{display:block;font-size:15px;font-weight:700;color:var(--pink);margin:-4px 0 10px}
 #mess{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
-.splat{position:absolute;transform:translate(-50%,-50%) scale(0);animation:splat .25s cubic-bezier(.2,1.8,.4,1) forwards, fade 1.5s var(--life,9s) forwards}
+.splat{position:absolute;transform:translate(-50%,-50%) scale(0);animation:splat .25s cubic-bezier(.2,1.8,.4,1) forwards, fade .7s var(--life,3s) forwards}
 .splat svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 3px rgba(150,40,90,.25))}
 .drip{filter:drop-shadow(0 2px 2px rgba(150,40,90,.2))}
 .drip{position:absolute;top:60%;width:var(--w,14px);height:0;border-radius:0 0 999px 999px;background:var(--c);animation:drip var(--d,7s) cubic-bezier(.4,0,.6,1) forwards}
 .drip::after{content:"";position:absolute;left:50%;bottom:-4px;width:130%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:inherit}
-.chunk{position:absolute;border-radius:6px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);animation:fly .45s cubic-bezier(.2,.9,.3,1) forwards, slide var(--d,8s) .5s ease-in forwards, fade 1.5s var(--life,9s) forwards}
+.chunk{position:absolute;border-radius:6px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);animation:fly .45s cubic-bezier(.2,.9,.3,1) forwards, slide var(--d,3s) .5s ease-in forwards, fade .7s var(--life,3s) forwards}
 @keyframes boom{0%{transform:scale(1)}40%{transform:scale(1.25,.85)}100%{transform:scale(0);opacity:0}}
 @keyframes back{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes splat{to{transform:translate(-50%,-50%) scale(1)}}
@@ -209,6 +218,7 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
 <div id="bar"></div>
 <canvas id="confetti"></canvas>
 <div id="mess" aria-hidden="true"></div>
+<button id="scrollcue" type="button" aria-label="Листать дальше"><span class="ball"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="#e0367a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lbl">листай дальше</span></button>
 
 <!-- переиспользуемые картинки -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -254,8 +264,7 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
   <h1 class="bubble" style="font-size:clamp(46px,9vw,96px);line-height:1.05;margin-top:-6px;color:var(--berry);text-shadow:0 5px 0 #fff,0 9px 0 #f7a8c6">годик!</h1>
   <div class="date">29 декабря</div>
  </div>
- <a class="scrollhint" href="#video" aria-label="Листать вниз"><i></i>листай вниз</a>
-</header>
+ </header>
 
 <!-- ======== 2. ВИДЕО ======== -->
 <section class="band" id="video">
@@ -489,25 +498,25 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
  function explode(){
   if(busy)return;busy=true;
   const r=cake.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
-  cake.classList.remove('back');cake.classList.add('boom');
+  cake.classList.remove('cake-back');cake.classList.add('cake-boom');
   if(!reduce)burst(ox,oy,80);
   const W=innerWidth,H=innerHeight,n=W<600?9:14;
   for(let i=0;i<n;i++){
-   const c=cream[i%cream.length],s=rnd(60,150),x=rnd(5,95),y=rnd(5,75),life=rnd(8,11);
+   const c=cream[i%cream.length],s=rnd(60,150),x=rnd(5,95),y=rnd(5,75),life=rnd(2.2,3);
    const el=document.createElement('div');el.className='splat';
    el.style.cssText=`left:${x}%;top:${y}%;width:${s}px;--life:${life}s;animation-delay:${(i*0.03).toFixed(2)}s,${life}s`;
    el.innerHTML=blob(c);
    const drips=1+Math.floor(Math.random()*3);
    for(let k=0;k<drips;k++){const dr=document.createElement('i');dr.className='drip';
-    dr.style.cssText=`left:${rnd(20,75)}%;--c:${c};--w:${rnd(8,18)}px;--h:${rnd(80,H*(1-y/100)*0.8)}px;--d:${rnd(5,9)}s;animation-delay:${rnd(.4,1.5)}s`;el.appendChild(dr)}
-   mess.appendChild(el);setTimeout(()=>el.remove(),(life+2)*1000);
+    dr.style.cssText=`left:${rnd(20,75)}%;--c:${c};--w:${rnd(8,18)}px;--h:${rnd(40,Math.min(160,H*.22))}px;--d:${rnd(1.8,2.6)}s;animation-delay:${rnd(.2,.6)}s`;el.appendChild(dr)}
+   mess.appendChild(el);setTimeout(()=>el.remove(),(life+1)*1000);
   }
   for(let i=0;i<(W<600?10:16);i++){
-   const el=document.createElement('i');el.className='chunk';const w=rnd(18,40),x=rnd(3,95)/100*W,y=rnd(5,70)/100*H,life=rnd(8,11);
-   el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*rnd(.6,1)}px;background:linear-gradient(${sponge[i%5]} 0 45%,#fff 45% 60%,${sponge[(i+2)%5]} 60%);--fx:${ox-x}px;--fy:${oy-y}px;--sy:${rnd(H*.3,H)}px;--rot:${rnd(-90,90)}deg;--d:${rnd(6,10)}s;--life:${life}s`;
-   mess.appendChild(el);setTimeout(()=>el.remove(),(life+2)*1000);
+   const el=document.createElement('i');el.className='chunk';const w=rnd(18,40),x=rnd(3,95)/100*W,y=rnd(5,70)/100*H,life=rnd(2.2,3);
+   el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*rnd(.6,1)}px;background:linear-gradient(${sponge[i%5]} 0 45%,#fff 45% 60%,${sponge[(i+2)%5]} 60%);--fx:${ox-x}px;--fy:${oy-y}px;--sy:${rnd(H*.3,H)}px;--rot:${rnd(-90,90)}deg;--d:${rnd(2.4,3.2)}s;--life:${life}s`;
+   mess.appendChild(el);setTimeout(()=>el.remove(),(life+1)*1000);
   }
-  setTimeout(()=>{cake.classList.remove('boom');cake.classList.add('back');busy=false},4000);
+  setTimeout(()=>{cake.classList.remove('cake-boom');cake.classList.add('cake-back');busy=false},2600);
  }
  cake.addEventListener('click',explode);
  cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explode()}});
@@ -548,9 +557,13 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
  document.querySelectorAll('.pop').forEach(el=>el.addEventListener('click',()=>deflate(el)));
  document.querySelectorAll('.shake').forEach(el=>el.addEventListener('click',()=>shake(el)));
 
- /* Ленточка прогресса */
- const bar=document.getElementById('bar');
- const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'};
+ /* Ленточка прогресса + подсказка «листай дальше» */
+ const bar=document.getElementById('bar'),cue=document.getElementById('scrollcue');
+ cue.addEventListener('click',()=>scrollBy({top:innerHeight*.8,behavior:reduce?'auto':'smooth'}));
+ const prog=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  const formFocus=document.activeElement&&document.activeElement.matches('input');
+  cue.classList.toggle('hide',scrollY>h-350||!!formFocus)};
+ addEventListener('focusin',prog);addEventListener('focusout',()=>setTimeout(prog,50));
  addEventListener('scroll',prog,{passive:true});prog();
 }
 </script>
