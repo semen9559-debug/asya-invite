@@ -471,7 +471,7 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
  /* ===== АНКЕТА =====
    Ответы приходят на почту через FormSubmit.co.
    email: почта для ответов (после активации можно заменить на секретный код из письма FormSubmit). */
- const RSVP={email:"", endpoint:""};
+ const RSVP={email:"Fedorova.as88@mail.ru", endpoint:""};
  const form=document.getElementById('form'),more=document.getElementById('more'),err=document.getElementById('err'),send=document.getElementById('send');
  const cnt={adults:1,kids:0};
  document.querySelectorAll('.step').forEach(st=>st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=st.dataset.k;cnt[k]=Math.max(k==='adults'?1:0,Math.min(20,cnt[k]+ +b.dataset.d));document.getElementById(k).textContent=cnt[k]}));
