@@ -471,7 +471,7 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
  /* ===== АНКЕТА =====
    sheet: адрес веб-приложения Google Apps Script (пишет в Google Таблицу и шлёт письмо).
    email: запасной вариант через FormSubmit.co, если Google не ответил. */
- const RSVP={sheet:"", email:"Fedorova.as88@mail.ru"};
+ const RSVP={sheet:"https://script.google.com/macros/s/AKfycbxuOA1bK7YcSkZ1xW7F-Hm4lrzJscm5XHCZGAezmSIwarR-xGE11DNAQSROE7eg_0jV/exec", email:"Fedorova.as88@mail.ru"};
  const form=document.getElementById('form'),more=document.getElementById('more'),err=document.getElementById('err'),send=document.getElementById('send');
  const cnt={adults:1,kids:0};
  document.querySelectorAll('.step').forEach(st=>st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=st.dataset.k;cnt[k]=Math.max(k==='adults'?1:0,Math.min(20,cnt[k]+ +b.dataset.d));document.getElementById(k).textContent=cnt[k]}));
