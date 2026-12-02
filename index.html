@@ -41,6 +41,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .one b{display:block;font:400 clamp(160px,32vw,280px)/1 var(--f-display);color:var(--pink);-webkit-text-stroke:6px #fff;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #f7a8c6)}
 .one .hat{position:absolute;width:36%;left:44%;top:-5%;transform:rotate(14deg);animation:wob 2.6s ease-in-out infinite}
 .hero .date{display:inline-block;margin-top:14px;background:#fff;border-radius:999px;padding:10px 26px;font-weight:800;font-size:clamp(18px,3vw,24px);box-shadow:0 6px 0 #f7a8c6}
+.countdown{display:flex;justify-content:center;gap:clamp(10px,3vw,22px);margin:14px 0 0;font:400 15px/1.2 var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.countdown b{display:block;font:400 clamp(26px,5vw,34px)/1.1 var(--f-body);color:var(--berry)}
+.countdown span{display:flex;flex-direction:column;align-items:center;min-width:3.2em;opacity:.9}
+.countdown.done{font-size:20px;color:var(--berry)}
+@media(max-width:600px){.hero .float.shake{bottom:3%!important;width:56px!important}}
 .scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;font-weight:700;font-size:14px;color:var(--berry);display:flex;flex-direction:column;align-items:center;gap:4px}
 .scrollhint i{width:24px;height:38px;border:3px solid var(--berry);border-radius:14px;position:relative}
 .scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--berry);animation:dot 1.6s infinite}
@@ -271,6 +276,7 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
   <div class="one"><b>1</b><svg class="hat" viewBox="0 0 100 120"><use href="#hat"/></svg></div>
   <h1 class="bubble" style="font-size:clamp(46px,9vw,96px);line-height:1.05;margin-top:-6px;color:var(--berry);text-shadow:0 5px 0 #fff,0 9px 0 #f7a8c6">годик!</h1>
   <div class="date">29 декабря</div>
+  <div class="countdown" id="countdown" role="timer" aria-live="off"></div>
  </div>
  </header>
 
@@ -514,6 +520,17 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
    send.disabled=false;send.textContent='Отправить ответ';
   }
  });
+
+ /* ===== ОБРАТНЫЙ ОТСЧЁТ до 29.12.2026 00:00 МСК ===== */
+ const cdEl=document.getElementById('countdown'),target=Date.UTC(2026,11,28,21,0,0);
+ const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return h>10&&h<20?c:m===1?a:m>=2&&m<=4?b:c};
+ const two=n=>String(n).padStart(2,'0');
+ const cdTick=()=>{let t=Math.max(0,Math.floor((target-Date.now())/1000));
+  if(!t){cdEl.classList.add('done');cdEl.textContent='Ура, сегодня мой день рождения!';return false}
+  const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
+  cdEl.innerHTML=`<span><b>${d}</b>${pl(d,'день','дня','дней')}</span><span><b>${two(h)}</b>${pl(h,'час','часа','часов')}</span><span><b>${two(m)}</b>${pl(m,'минута','минуты','минут')}</span><span><b>${two(sec)}</b>${pl(sec,'секунда','секунды','секунд')}</span>`;
+  return true};
+ if(cdTick()){const cdTimer=setInterval(()=>{if(!cdTick())clearInterval(cdTimer)},1000)}
 
  /* ===== НАПОМИНАНИЕ ===== */
  const rb=document.getElementById('remindBtn'),co=document.getElementById('calOpts');
