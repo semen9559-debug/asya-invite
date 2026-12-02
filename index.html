@@ -72,7 +72,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:
 .tv{max-width:420px;margin:0 auto;position:relative}
 .tv-frame{position:relative;aspect-ratio:9/16;border-radius:32px;background:linear-gradient(160deg,#fff 0,#ffd6e6 100%);border:10px solid #fff;box-shadow:0 18px 0 #f7a8c6,0 30px 50px rgba(224,54,122,.22);overflow:hidden;display:grid;place-items:center;text-align:center}
 .tv-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tv-ph{padding:24px;color:var(--berry);font-weight:700}
+.vplay{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(transparent 55%,rgba(91,35,64,.35));display:grid;place-items:center;cursor:pointer;transition:opacity .3s}
+.vplay .play{margin:0}
+.vplay:focus-visible .play{outline:4px solid var(--sun);outline-offset:6px}
+.tv-frame.playing .vplay{opacity:0;pointer-events:none}
 .play{width:92px;height:92px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 0 0 12px rgba(255,111,165,.25);animation:pulse 2s infinite}
 .tv .r1,.tv .r2{position:absolute;width:86px}
 .tv .r1{left:-62px;top:12%;transform:rotate(-24deg)}
@@ -283,18 +286,15 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
 <!-- ======== 2. ВИДЕО ======== -->
 <section class="band" id="video">
  <h2 class="sec-title"><span class="capA">А</span>ся приглашает сама</h2>
- <p class="sec-sub">Включайте звук — у именинницы есть для вас послание</p>
+ <p class="sec-sub">Включите звук — у именинницы есть для вас послание</p>
  <div class="tv">
   <svg class="r1 shake" viewBox="0 0 100 160" aria-hidden="true"><use href="#rattle"/></svg>
   <svg class="r2 pop" viewBox="0 0 60 130" aria-hidden="true" style="color:#ff6fa5"><use href="#balloon"/></svg>
   <div class="tv-frame">
-   <!-- ВИДЕО: положите файл video.mp4 в папку рядом с index.html и раскомментируйте строку ниже,
-        а блок .tv-ph удалите
-   <video src="video.mp4" controls playsinline preload="metadata" poster="photos/m10.jpg"></video> -->
-   <div class="tv-ph">
-    <div class="play"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
-    Здесь скоро появится<br>видео-приглашение от Аси
-   </div>
+   <video id="asyaVideo" src="video.mp4" playsinline preload="metadata" poster="photos/video-poster.jpg"></video>
+   <button class="vplay" id="vplay" type="button" aria-label="Смотреть видео-приглашение от Аси">
+    <span class="play"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
+   </button>
   </div>
  </div>
 </section>
@@ -531,6 +531,11 @@ footer{text-align:center;padding:0 16px 40px;font-size:14px;opacity:.7}
   cdEl.innerHTML=`<span><b>${d}</b>${pl(d,'день','дня','дней')}</span><span><b>${two(h)}</b>${pl(h,'час','часа','часов')}</span><span><b>${two(m)}</b>${pl(m,'минута','минуты','минут')}</span><span><b>${two(sec)}</b>${pl(sec,'секунда','секунды','секунд')}</span>`;
   return true};
  if(cdTick()){const cdTimer=setInterval(()=>{if(!cdTick())clearInterval(cdTimer)},1000)}
+
+ /* ===== ВИДЕО ===== */
+ const vid=document.getElementById('asyaVideo'),vbtn=document.getElementById('vplay'),vframe=vid.parentElement;
+ vbtn.addEventListener('click',()=>{vid.controls=true;vid.play().catch(()=>{});vframe.classList.add('playing')});
+ vid.addEventListener('ended',()=>{burst(innerWidth/2,innerHeight*.4,120)});
 
  /* ===== НАПОМИНАНИЕ ===== */
  const rb=document.getElementById('remindBtn'),co=document.getElementById('calOpts');
